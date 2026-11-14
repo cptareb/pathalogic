@@ -23,7 +23,7 @@ def GET_json(endpoint:str, params:dict):
     response = requests.get(mod_url, headers=headers, params=params)
     return response
 
-def GET_maps(run_hash:str, params:dict):
+def GET_maps(run_hash:str, params:dict): #what does this return? 
     '''
     Returns map JSONs associated with a particular run
     run_hash :: run hash 
