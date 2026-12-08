@@ -224,16 +224,21 @@ def comparePlayerVsBestPath(runhash:str, act:int):
 
     #construct player path, format appropriately (eg ['0,0','1,0',...])
     player_path = [room for room in GET_player_paths(runhash, params) if room["act"] == act]
+    # print("PLAYER PATH", player_path)
     player_coords = [room["coord"] for room in player_path]
+    # print("PLAYER COORDS OBJECt", player_coords)
     # print("MAPUNF", map_unfiltered)
     best_paths = locateAllBestPaths(map_unfiltered)
-    
+    overlap = []
 
     #now render whole map
     fig, ax, graph, positions = render_graph(map)
 
     #first overlay best path/s
     for path in best_paths:
+        # print("PATH OBJECT", path)
+        if path == tuple(player_coords):
+            overlap = path
         add_path_overlay(
             ax, graph, positions,
             path,
@@ -243,6 +248,11 @@ def comparePlayerVsBestPath(runhash:str, act:int):
 
     #now overlay player path
     add_path_overlay(ax, graph, positions, player_coords, color="blue")
+
+    #if they overlap, add in yellow
+    if overlap:
+        add_path_overlay(ax, graph, positions, overlap, color="yellow")
+
     plt.show()
     return
 
