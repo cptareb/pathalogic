@@ -7,7 +7,8 @@ heuristics = {
                 ("ancient","monster", "monster", "monster", "monster"): -1,
                 ("ancient","monster", "monster", "monster", "monster","_","elite"): -3,
                 ("ancient","monster", "monster", "monster", "monster", "monster"): -100,
-                ("elite", "monster", "elite"): -2
+                ("elite", "monster", "elite"): -2,
+                ("monster", "monster", "elite"): -5
             },
 
             "strong_start":{
@@ -17,9 +18,9 @@ heuristics = {
 
             "safe_elite":{
                 ("restsite", "elite") : 2,
-                ("restsite", "elite", "restsite"): 3,
-                ("restsite", "elite", "_", "restsite"): 4,
-                ("elite", "restsite", "boss"): 1
+                ("restsite", "elite", "restsite"): 30,
+                ("restsite", "elite", "_", "restsite"): 45,
+                ("elite", "restsite", "boss"): 5
             },
          
         },
@@ -45,13 +46,26 @@ heuristics = {
                         }
                 },
         "act3" : {
+            "too_many_fights":{
+                            ("ancient","monster", "monster", "monster"): -2,
+                            ("ancient","monster", "monster", "monster", "monster","_","elite"): -4,
+                            ("ancient","monster", "monster", "monster", "monster", "monster"): -3,
+                            ("elite", "monster", "elite"): -2
+                        },
+
+            "strong_start":{
+                            ("ancient","monster","monster","_","_","elite"): 1,
+                            ("ancient","monster","_","monster","_","_"): 1,
+                            ("ancient","monster", "monster", "shop", "restsite", "elite"): 5,
+                        },
+
             "safe_elite":{
                             ("restsite", "elite") : 1,
                             ("restsite", "elite", "restsite"): 3,
-                            ("restsite", "elite", "_", "restsite"): 2,
+                            ("restsite", "elite", "_", "restsite"): 3,
                             ("elite", "restsite", "boss"): 1
-                        }     
-                }
+                        }
+        }
     }
 }
 
