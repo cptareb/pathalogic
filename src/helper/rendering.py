@@ -4,6 +4,7 @@ from pathlib import Path
 from PIL import Image
 from matplotlib.offsetbox import OffsetImage, AnnotationBbox
 from ..core.path_selection import *
+from ..api.spirecodex import *
 
 def render_graph(
     nodes: list[dict],
@@ -97,9 +98,9 @@ def add_path_overlay(
     line_width: float = 2,
     draw_edges: bool = True
 ):
-    # Draw highlighted edges on top of the existing graph
+    # Overlay onto the existing graph
     path_edges = list(zip(path, path[1:]))
-
+    print(positions)
     if draw_edges:
         nx.draw_networkx_edges(
             graph,
@@ -164,3 +165,47 @@ def add_node_icons(
         )
 
         ax.add_artist(image_box)
+
+def renderPlayerPath(runhash:str, act:int):
+    '''
+    Renders a player path in a given act, if they made it that far
+    runid :: SpireCodex run ID
+    act :: 1, 2, or 3
+    '''
+    #check act validity
+    if act not in {1,2,3,4}:
+        raise ValueError("Unknown act")
+
+    #retrieve map structure from API
+    params = {
+        "lang":"en",
+        "run_hash":runhash
+    }
+    maps = GET_maps(runhash, params)
+    map = []
+    for i, a in enumerate(maps):
+        if a["act"] == act:
+            map = maps[i].get("nodes", [])
+
+    #construct player path, format appropriately (eg ['0,0','1,0',...])
+    player_path = [room for room in GET_player_paths(runhash, params) if room["act"] == act]
+    coords = [room["coord"] for room in player_path]
+
+    #now render whole map
+    fig, ax, graph, positions = render_graph(map)
+
+    #now overlay player path
+    add_path_overlay(ax, graph, positions, coords)
+    plt.show()
+    return
+    
+def comparePlayerVsBestPath(runhash:str, act:int):
+    '''
+    Renders the player path against the best path in a given act
+    runid :: SpireCodex run ID
+    act :: 1, 2, or 3
+    '''
+    
+    return
+
+#TODO build basic map constructor fxn, then compareplayervsbest can be slotted in easily
