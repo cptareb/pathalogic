@@ -180,8 +180,9 @@ def evaluatePath(path:list[str], act:str) -> int:
     heuristics :: full heuristic dict, used for combing through categories
     '''
     categories = heuristics["pattern_weights"][act].keys()
-
-    return sum(
+    # print("PATH FOR OPT", path)
+    #category grade
+    grade = sum(
         evaluateCategory(
             path,
             category,
@@ -189,6 +190,9 @@ def evaluatePath(path:list[str], act:str) -> int:
         )
         for category in categories
     )
+
+
+    return grade
 
 def grabAllPathGrades(actmap:dict) -> list[list[str]]:
     '''
