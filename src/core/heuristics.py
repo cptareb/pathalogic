@@ -4,11 +4,11 @@ heuristics = {
     "pattern_weights":{
         "act1" : {
             "too_many_fights":{
-                ("ancient","monster", "monster", "monster", "monster"): -1,
-                ("ancient","monster", "monster", "monster", "monster","_","elite"): -3,
-                ("ancient","monster", "monster", "monster", "monster", "monster"): -100,
+                ("monster", "monster", "monster", "monster"): -1,
+                ("monster", "monster", "monster", "monster","_","elite"): -3,
+                ("monster", "monster", "monster", "monster", "monster"): -100,
                 ("elite", "monster", "elite"): -2,
-                ("monster", "monster", "elite"): -5
+                ("monster", "monster", "elite"): -5, 
             },
 
             "strong_start":{
@@ -20,7 +20,8 @@ heuristics = {
                 ("restsite", "elite") : 2,
                 ("restsite", "elite", "restsite"): 30,
                 ("restsite", "elite", "_", "restsite"): 45,
-                ("elite", "restsite", "boss"): 5
+                ("elite", "restsite", "boss"): 5,
+                ("monster","restsite"): 1
             },
          
         },
@@ -29,7 +30,8 @@ heuristics = {
                             ("ancient","monster", "monster", "monster"): -2,
                             ("ancient","monster", "monster", "monster", "monster","_","elite"): -4,
                             ("ancient","monster", "monster", "monster", "monster", "monster"): -3,
-                            ("elite", "monster", "elite"): -2
+                            ("elite", "monster", "elite"): -2,
+                            ("monster", "monster", "monster", "monster"): -3
                         },
 
             "strong_start":{
