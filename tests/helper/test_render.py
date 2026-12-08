@@ -9,7 +9,7 @@ def test_render_graph():
     info = getPathInfo(path, map["nodes"])
     opt_loc = locateOptionality(info)
     best_paths = locateAllBestPaths(map)
-    print("BEST PATHS", best_paths)
+    # print("BEST PATHS", best_paths)
 
     for path in best_paths:
         add_path_overlay(
