@@ -9,6 +9,7 @@ def test_render_graph():
     info = getPathInfo(path, map["nodes"])
     opt_loc = locateOptionality(info)
     best_paths = locateAllBestPaths(map)
+    print("BEST PATHS", best_paths)
 
     for path in best_paths:
         add_path_overlay(
@@ -27,4 +28,8 @@ def test_render_graph():
 
     plt.show()
 
-test_render_graph()
+def test_player_path():
+    runhash = "095fa6c0ba9c910b"
+    map = renderPlayerPath(runhash, 1)
+
+test_player_path()
