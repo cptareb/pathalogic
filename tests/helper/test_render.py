@@ -29,7 +29,14 @@ def test_render_graph():
     plt.show()
 
 def test_player_path():
-    runhash = "095fa6c0ba9c910b"
+    runhash = "97c644f7ec566a83"
     map = renderPlayerPath(runhash, 1)
 
-test_player_path()
+def test_full_render():
+    runhash = "97c644f7ec566a83"
+    act = 1
+    map = comparePlayerVsBestPath(runhash, act)
+
+
+
+test_full_render()
