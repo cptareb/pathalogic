@@ -36,7 +36,3 @@ def test_full_render():
     runhash = "97c644f7ec566a83"
     act = 1
     map = comparePlayerVsBestPath(runhash, act)
-
-
-
-test_full_render()
