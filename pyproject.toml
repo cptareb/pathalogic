@@ -11,6 +11,7 @@ packages = [
 
 [files]
 "./tests/helper/test_render.py" = "./tests/helper/test_render.py"
+"./tests/api/test_api.py" = "./tests/api/test_api.py"
 "./src/api/spirecodex.py" = "./src/api/spirecodex.py"
 "./src/core/config.py" = "./src/core/config.py"
 "./src/core/heuristics.py" = "./src/core/heuristics.py"
