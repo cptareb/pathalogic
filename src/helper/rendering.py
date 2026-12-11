@@ -214,25 +214,34 @@ def comparePlayerVsBestPath(runhash:str, act:int):
         "lang":"en",
         "run_hash":runhash
     }
-    maps = GET_maps(runhash, params)
-    map_unfiltered = []
-    map = []
-    for i, a in enumerate(maps):
-        if a["act"] == act:
-            map_unfiltered = maps[i]
-            map = maps[i].get("nodes", [])
+    # Retrieve the replay once
+    replay = GET_replay(runhash, params)
 
-    #construct player path, format appropriately (eg ['0,0','1,0',...])
-    player_path = [room for room in GET_player_paths(runhash, params) if room["act"] == act]
-    # print("PLAYER PATH", player_path)
+    # Extract map data
+    maps = [line for line in replay if line["t"] == "map"]
+
+    map_unfiltered = {}
+    map_nodes = []
+
+    for a in maps:
+        if a["act"] == act:
+            map_unfiltered = a
+            map_nodes = a.get("nodes", [])
+            break
+
+    # Extract player path
+    player_path = [
+        room for room in replay
+        if room["t"] == "room" and room["act"] == act
+    ]
+
     player_coords = [room["coord"] for room in player_path]
-    # print("PLAYER COORDS OBJECt", player_coords)
-    # print("MAPUNF", map_unfiltered)
+    player_coords = [room["coord"] for room in player_path]
     best_paths = locateAllBestPaths(map_unfiltered)
     overlap = []
 
     #now render whole map
-    fig, ax, graph, positions = render_graph(map)
+    fig, ax, graph, positions = render_graph(map_nodes)
 
     #first overlay best path/s
     for path in best_paths:
