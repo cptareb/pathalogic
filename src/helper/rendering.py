@@ -217,7 +217,7 @@ def comparePlayerVsBestPath(runhash:str, act:int):
     # Retrieve the replay once
     endpoint = f"runs/{runhash}/replay"
     replay = GET_replay(endpoint, params)
-
+    print("OK")
     # Extract map data
     maps = [line for line in replay if line["t"] == "map"]
 
@@ -256,12 +256,12 @@ def comparePlayerVsBestPath(runhash:str, act:int):
         )
     
 
-    #now overlay player path
-    add_path_overlay(ax, graph, positions, player_coords, color="blue")
+    # #now overlay player path
+    # add_path_overlay(ax, graph, positions, player_coords, color="blue")
 
-    #if they overlap, add in yellow
-    if overlap:
-        add_path_overlay(ax, graph, positions, overlap, color="yellow")
+    # #if they overlap, add in yellow
+    # if overlap:
+    #     add_path_overlay(ax, graph, positions, overlap, color="yellow")
 
     plt.show()
     return

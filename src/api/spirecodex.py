@@ -21,6 +21,7 @@ def GET_json(endpoint:str, params:dict):
 
     mod_url = url + endpoint
 
+    #stream needs to be true here for chunking replay response
     response = requests.get(mod_url, headers=headers, params=params, stream=True)
     return response
 
@@ -77,7 +78,7 @@ def GET_replay(endpoint:str, params:dict):
 
             params["cursor"] = next_cursor
             time.sleep(1)
-    print(all_items)
+    # print(all_items)
     return all_items
 
 def GET_player_paths(run_hash:str, params:dict):
