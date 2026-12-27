@@ -77,6 +77,7 @@ def GET_replay(endpoint:str, params:dict):
 
             params["cursor"] = next_cursor
             time.sleep(1)
+    print(all_items)
     return all_items
 
 def GET_player_paths(run_hash:str, params:dict):

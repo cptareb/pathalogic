@@ -215,7 +215,8 @@ def comparePlayerVsBestPath(runhash:str, act:int):
         "run_hash":runhash
     }
     # Retrieve the replay once
-    replay = GET_replay(runhash, params)
+    endpoint = f"runs/{runhash}/replay"
+    replay = GET_replay(endpoint, params)
 
     # Extract map data
     maps = [line for line in replay if line["t"] == "map"]

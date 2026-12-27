@@ -14,7 +14,7 @@ def test_json_retrieval():
     return
 
 def test_json_clean():
-    run_hash = "4f5cd5325c1d6946"
+    run_hash = "97c644f7ec566a83"
     test_params = {
             "lang":"en",
             "run_hash":run_hash,
@@ -36,3 +36,4 @@ def test_run_retrieval():
     print("ACT 1 MAP", maps[0])
     return maps
 
+test_json_clean()

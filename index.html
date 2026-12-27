@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>placeholder</title>
+    <link rel="stylesheet" href="https://pyscript.net/releases/2025.3.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2025.3.1/core.js"></script>
+    <script type="module" src="https://pyscript.net"></script>
+</head>
+
+<body>
+    <p>placeholder</p>
+    <h1 id="output">Loading python...</h1>
+    <div id="dx"></div>
+    <script type="py" config="./pyproject.toml">
+
+        from pyscript import config, display
+        print("DEPENDENCIES SUCCESSFUL")
+
+        # pulling from our src code
+        from tests.helper import test_render
+        from tests.api import test_api
+        print("ALL IMPORTS SUCCESSFUL")
+
+        # test_api.test_run_retrieval()
+
+
+        display(test_render.test_full_render(), target="dx")
+    </script>
+</body>
+
+</html>
