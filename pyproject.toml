@@ -18,6 +18,7 @@ packages = [
 "./src/core/path_selection.py" = "./src/core/path_selection.py"
 "./src/helper/rendering.py" = "./src/helper/rendering.py"
 "./src/helper/generic.py" = "./src/helper/generic.py"
+"./icons/icons.zip" = "./icons/*"
 
 
 #default tags
