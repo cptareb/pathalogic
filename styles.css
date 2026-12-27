@@ -1,0 +1,16 @@
+
+@font-face {
+    font-family: 'Kreon-Regular';
+    src: url('fonts/Kreon/static/Kreon-Regular.ttf') format('truetype');
+}
+
+.spire-font {
+    font-family: 'Kreon-Regular', sans-serif !important;
+}
+
+.center-display {
+  display: flex;
+  justify-content: center; /* Centers horizontally */
+  align-items: center;     /* Centers vertically (optional) */
+  width: 100%;
+}

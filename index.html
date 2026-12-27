@@ -4,14 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>pathalogic</title>
+    <title>Pathalogic</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://pyscript.net/releases/2025.3.1/core.css">
     <script type="module" src="https://pyscript.net/releases/2025.3.1/core.js"></script>
     <script type="module" src="https://pyscript.net"></script>
 </head>
 
-<body>
+<body class="spire-font">
 
+    <h1>Pathalogic</h1>
+
+    <div id="plotbox" class="center-display"></div>
     <script type="py" config="./pyproject.toml">
 
         from pyscript import config, display, document, when
@@ -57,6 +62,8 @@
     <button type="submit">Commit</button> -->
 
     <div id="dx"></div>
+
+
 
 
 
