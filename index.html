@@ -15,9 +15,21 @@
 <body class="spire-font">
 
     <header>
-        <h1>Pathalogic</h1>
+        <h1>
+            Pathal<span class="title-icon"></span>gic
+        </h1>
         <span class="beta-label">&lt;BETA&gt;</span>
     </header>
+
+    <section class="intro">
+        <p>
+            Lorem ipsum and all that.
+        </p>
+        <p>
+            <b>KEEP IN MIND,</b> Spire is a highly context-dependent game, and the so-called "optimal" path might not be best for your run.
+            Pathalogic suggests generically strong paths relative to what's available, but you should always make decisions based on your run's current strengths, weaknesses, and needs. 
+        </p>
+    </section>
 
     <div id="plotbox" class="center-display"></div>
     <script type="py" config="./pyproject.toml">
@@ -52,17 +64,42 @@
     </script>
 
     <form id="input-form">
-        <label for="run_hash_input">Run Hash:</label>
-        <input type="text" name="run_hash_input" placeholder="Input run hash" required>
 
-        <label for="run_act_input">Run Act:</label>
-        <input type="number" name="run_act_input" placeholder="Input run act" required>
+        <div class="form-field">
+            <label for="run_hash_input">Run Hash</label>
+            <input
+                type="text"
+                id="run_hash_input"
+                name="run_hash_input"
+                value="97c644f7ec566a83"
+                required
+            >
+        </div>
 
-        <button type="submit">Commit</button>
+        <div class="form-field">
+            <label>Act</label>
+
+            <div class="act-selector">
+                <label>
+                    <input type="radio" name="run_act_input" value="1" checked>
+                    <span>1</span>
+                </label>
+
+                <label>
+                    <input type="radio" name="run_act_input" value="2">
+                    <span>2</span>
+                </label>
+
+                <label>
+                    <input type="radio" name="run_act_input" value="3">
+                    <span>3</span>
+                </label>
+            </div>
+        </div>
+
+        <button type="submit">Analyze</button>
+
     </form>
-    <!-- <input type="text" name="run_hash_input" placeholder="Input run hash" required>
-    <input type="number" name="run_act_input" placeholder="Input run act" required>
-    <button type="submit">Commit</button> -->
 
     <div id="dx"></div>
 
