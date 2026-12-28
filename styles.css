@@ -8,9 +8,42 @@
     font-family: 'Kreon-Regular', sans-serif !important;
 }
 
+/* Color palette */
+:root {
+    --spire-black: #171513;
+    --spire-dark: #211d18;
+    --spire-parchment: #e8ddc8;
+    --spire-bronze: #b77b45;
+}
+
+/* Existing utility */
 .center-display {
-  display: flex;
-  justify-content: center; /* Centers horizontally */
-  align-items: center;     /* Centers vertically (optional) */
-  width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* Header */
+header {
+    background-color: var(--spire-dark);
+    color: var(--spire-parchment);
+    padding: 0.85rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: normal;
+}
+
+.beta-label {
+    color: #79bd70;
+    font-size: 0.7rem;
+    position: relative;
+    top: 5px;
+    right: 7px;
 }
